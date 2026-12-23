@@ -4,7 +4,7 @@ Following along with [Complete Java Development: Spring Boot, Microservices, Spr
 
 ## General Notes
 
-Possible follow up: [System Design One Shot Full Course](https://youtu.be/Vnm-ycSfJx4?si=spA8Z5Clp4ZUdTeo).
+Possible follow up: [System Design One Shot Full Course](https://youtu.be/q6z_UCBM5Ek?si=BfwaNUdGw4pEoNmB&t=19519).
 
 ## Log
 
@@ -24,7 +24,7 @@ Byte code is OS-agnostic, which means it can be run on any system that has the J
 
 The Java Development Kit (**JDK**) includes the JRE, plus the `javac` compiler. This compiler is only necessary for development, not for running an application (once it is compiled).
 
-## Entrypoint file Basics
+### Entrypoint file Basics
 
 An entrypoint file always requires the following code:
 
@@ -183,3 +183,75 @@ See [Demo.java](./Demo.java) for an example of:
 You can have multiple methods with the same name within one class, as long as the parameters are different.
 
 When the method by this name is called, the appropriate one is automatically selected.
+
+## Loops
+
+### For Loop
+
+```java
+for(int i = 0; i < arr.length; i++)
+{
+    System.out.println(arr[i]);
+}
+```
+
+### Looping Over an Array
+
+```java
+for(int n : arr)
+{
+    System.out.println(n);
+}
+```
+
+## Strings
+
+### Default String
+
+A String is an immutable sequence of characters. Modifying it creates a new object.
+
+```java
+String name = "John";
+name = name + "Doe"; // creates a new String and asigns it to name
+```
+
+String literals are stored in the String constant pool within the heap, allowing reuse of the same literal. `new String("Hello")` explicitely creates a separate object.
+
+### StringBuffer
+
+`StringBuffer` is mutable and synchronized, making it thread-safe:
+
+```java
+StringBuffer buffer = new StringBuffer("Hello");
+buffer.append(" World"); // buffer = "Hello World"
+```
+
+Its initial capacity is 16, plus the length of an initial string. When capacity is exceeded, it grows using:
+
+The capacity can be set explicitly using new StringBuffer(100).
+
+### StringBuilder
+
+`StringBuilder` is mutable but not synchronized. It is faster for single-threaded use:
+
+```java
+StringBuilder builder = new StringBuilder("Hello");
+builder.append(" World"); // builder = "Hello World"
+```
+
+It has the same growth behavior as StringBuffer.
+
+Use `String` for fixed values, `StringBuilder` for local or single-threaded construction, and `StringBuffer` when thread safety is required.
+
+### String methods
+
+#### hashCode
+
+```java
+String name = new String("John");
+System.out.println(name.hashCode());
+```
+
+## Synchronization
+
+Synchronization prevents multiple threads from simultaneously modifying shared state. Java can enforce this with the `synchronized` keyword or synchronized methods.
