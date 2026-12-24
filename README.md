@@ -11,6 +11,7 @@ Possible follow up: [System Design One Shot Full Course](https://youtu.be/q6z_UC
 | Date       | Log                                                                 |
 | ---------- | ------------------------------------------------------------------- |
 | 22/12/2026 | Continue here: https://www.youtube.com/watch?v=q6z_UCBM5Ek&t=12941s |
+| 24/12/2026 | Continue @6:48                                                      |
 
 ## Running Java code
 
@@ -173,7 +174,7 @@ System.out.println(num); // 5
 
 See [Demo.java](./Demo.java) for an example of:
 
-- How to create a new class with a variable and a method.
+- How to create a new class with a constructor, a variable and a method.
 - How to create a new object of a specific class.
 - How to call a method of an object.
 - Method overload.
@@ -255,3 +256,11 @@ System.out.println(name.hashCode());
 ## Synchronization
 
 Synchronization prevents multiple threads from simultaneously modifying shared state. Java can enforce this with the `synchronized` keyword or synchronized methods.
+
+## Stack, Heap and Garbage Collection
+
+The stack holds local variables and the references to the object (value) in the heap for that variable.
+
+The heap stores all objects/values.
+
+When objects are no longer reacheable (for example when an object is created but not assigned to a variable), they are eligible for collection and the garbage collector will at some point reclaim the memory.

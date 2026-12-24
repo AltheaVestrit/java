@@ -1,8 +1,18 @@
+// import other.tools.AdvCalc;
+// import other.tools.Calc;
+import other.tools.*;
+
 class Calculator // Define class
 {
-    private int x;
-    private int y;
+    private int x; // instance variable
+    private int y; // instance variable
+    static int z; // class variable, shared by all objects based on this class
 
+    // Static block, is only called once, at the creation of the class.
+    static
+    {
+        z = 3;
+    }
     // Constructors:
     public Calculator() // default constructor
     {
@@ -32,7 +42,7 @@ class Calculator // Define class
         return this.y;
     }
 
-    public void setY()
+    public void setY(int y)
     {
         this.y = y;
     }
@@ -68,9 +78,11 @@ class Calculator // Define class
 
 public class Demo
 {
+    // main method needs to be static, otherwise you need to create an object of class demo first in order to use the main method
     public static void main(String a[])
     {
         Calculator calc = new Calculator(); // new object of class Calculator
+        Calculator calc1 = new Calculator(48,37);
 
         int result = calc.add(4, 5); // call object method
 
@@ -99,5 +111,13 @@ public class Demo
         System.out.println(name.hashCode());
 
         System.out.println("x is " + calc.getX());
+
+        System.out.println("Static variable call on class: " + Calculator.z);
+        System.out.println("Static variable call on obj: " + calc.z);
+        calc.z = 4;
+        System.out.println("Static variable call on second obj after change on first obj: " + calc1.z);
+
+        Calc cal = new Calc();
+        AdvCalc obj1 = new AdvCalc();
     }
 }
