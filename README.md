@@ -12,6 +12,7 @@ Possible follow up: [System Design One Shot Full Course](https://youtu.be/q6z_UC
 | ---------- | ------------------------------------------------------------------- |
 | 22/12/2026 | Continue here: https://www.youtube.com/watch?v=q6z_UCBM5Ek&t=12941s |
 | 24/12/2026 | Continue @6:48                                                      |
+| 24/12/2026 | Continue @7:53 (Inner Class)                                        |
 
 ## Running Java code
 
@@ -179,11 +180,17 @@ See [Demo.java](./Demo.java) for an example of:
 - How to call a method of an object.
 - Method overload.
 
+## Polymorphism
+
 ### Method Overload
 
 You can have multiple methods with the same name within one class, as long as the parameters are different.
 
-When the method by this name is called, the appropriate one is automatically selected.
+When the method by this name is called, the appropriate one is automatically selected. This is done during compiling.
+
+### Method overriding
+
+Say class A has a method `add(int, int)`. Class B extends A. Class B also defines a method `add(int, int)`. If an object gets constructed as a new `B` (even if the type is that of the superclass A), the method from class B will get selected for that object. It overrides the method of class A.
 
 ## Loops
 
@@ -264,3 +271,38 @@ The stack holds local variables and the references to the object (value) in the 
 The heap stores all objects/values.
 
 When objects are no longer reacheable (for example when an object is created but not assigned to a variable), they are eligible for collection and the garbage collector will at some point reclaim the memory.
+
+## Access Modifiers
+
+| -                              | Private | Protected | Public | Default |
+| ------------------------------ | ------- | --------- | ------ | ------- |
+| Same class                     | Yes     | Yes       | Yes    | Yes     |
+| Same package subclass          | No      | Yes       | Yes    | Yes     |
+| Same package non-subclass      | No      | Yes       | Yes    | Yes     |
+| Different package subclass     | No      | Yes       | Yes    | No      |
+| Different Package non-subclass | No      | No        | Yes    | No      |
+
+General guidelines:
+
+- A file can only have one public class.
+- Make instance variables private.
+- Methods are usually public, but not necessarily.
+- Avoid default (not specifying anything).
+
+## `final` keyword
+
+### Final Variables
+
+To define a constant (immutible) variable, use the keyword `final`:
+
+```java
+final int NUM = 8; // Constants should be all uppercase
+```
+
+### Final Classes
+
+Final classes cannot be extended.
+
+### Final Methods
+
+Final methods can not be overridden.
