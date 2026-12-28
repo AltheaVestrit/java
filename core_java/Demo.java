@@ -1,6 +1,5 @@
-// import other.tools.AdvCalc;
-// import other.tools.Calc;
-import other.tools.*;
+package core_java;
+import core_java.other.tools.*;
 
 class Calculator // Define class
 {

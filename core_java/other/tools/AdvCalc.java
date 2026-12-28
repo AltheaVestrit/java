@@ -1,4 +1,4 @@
-package other.tools;
+package core_java.other.tools;
 
 public class AdvCalc extends Calc 
 {

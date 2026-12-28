@@ -306,3 +306,31 @@ Final classes cannot be extended.
 ### Final Methods
 
 Final methods can not be overridden.
+
+## Abstract Classes / Methods
+
+A method can be abstract, which means that it has no implementation (yet). A class with abstract methods in it must be abstract itself as well. Abstract classes cannot be used directly to create an object.
+
+A class extending an abstract class must implement all abstract methods (unless it is also an abstract class). This concrete class can then be used to create an object.
+
+```java
+abstract class Car
+{
+    public abstract void drive();
+}
+
+class Wagon extends Car
+{
+    public void drive()
+    {
+        System.out.print("Driving...");
+    }
+}
+
+public class Demo
+{
+    Car A = new Wagon();
+
+    Car B =
+}
+```

@@ -1,3 +1,4 @@
+package core_java;
 class Hello
 {
     public static void main(String a[])
